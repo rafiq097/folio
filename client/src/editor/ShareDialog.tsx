@@ -1,5 +1,4 @@
 /** Owner-only dialog to share a document, change roles and remove access. */
-import { X } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
 import type { FolioDocument, Share, ShareRole } from "../../../shared/types";
 import { useSession } from "../App";
@@ -107,13 +106,12 @@ export function ShareDialog({ document, onClose }: { document: FolioDocument; on
               />
               <button
                 type="button"
-                className="icon-button"
-                title="Remove access"
+                className="text-button"
                 aria-label={`Remove access for ${user.name}`}
                 disabled={isBusy}
                 onClick={() => change(() => api.unshare(document.id, user.id))}
               >
-                <X aria-hidden />
+                Remove
               </button>
             </li>
           ))}

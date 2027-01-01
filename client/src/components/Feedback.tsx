@@ -1,13 +1,11 @@
 /** Full-page loading and error messages, plus the inline error line used in forms and dialogs. */
-import { LoaderCircle } from "lucide-react";
 
-/** Spinner with a label. */
+/** Loading text. It fades in after a short delay, so quick loads do not flash. */
 export function Loading({ label }: { label: string }) {
   return (
-    <div className="page-message" role="status">
-      <LoaderCircle className="spinner" aria-hidden />
-      <p>{label}</p>
-    </div>
+    <p className="loading" role="status">
+      {label}...
+    </p>
   );
 }
 
@@ -17,7 +15,7 @@ export function ErrorState({ title, message }: { title: string; message: string 
     <main className="page-message">
       <h1>{title}</h1>
       <p>{message}</p>
-      <div className="button-row">
+      <div className="button-row start">
         <button type="button" className="button" onClick={() => window.location.reload()}>
           Try again
         </button>

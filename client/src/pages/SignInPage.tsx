@@ -2,7 +2,6 @@
 import { useEffect, useState } from "react";
 import type { User } from "../../../shared/types";
 import { api, errorMessage } from "../api";
-import { Brand } from "../components/Brand";
 import { InlineError, Loading } from "../components/Feedback";
 
 export function SignInPage({ onSignIn }: { onSignIn: (user: User) => void }) {
@@ -30,28 +29,24 @@ export function SignInPage({ onSignIn }: { onSignIn: (user: User) => void }) {
 
   return (
     <main className="sign-in">
-      <title>Sign in - Folio</title>
-      <Brand />
-      <h1>Write together, without losing a word.</h1>
-      <p className="muted">This is a demo. Pick a user to sign in. No password is needed.</p>
-      <InlineError message={failure} />
-      {!users && !failure && <Loading label="Loading users" />}
-      <ul className="user-list">
-        {users?.map((user) => (
-          <li key={user.id}>
-            <button type="button" disabled={busyEmail !== ""} onClick={() => signIn(user.email)}>
-              <span className="avatar" aria-hidden>
-                {user.name[0]}
-              </span>
-              <span>
+      <div className="sign-in-sheet">
+        <title>Sign in - Folio</title>
+        <span className="wordmark">Folio</span>
+        <h1>Sign in</h1>
+        <p>Choose a demo account. There are no passwords.</p>
+        <InlineError message={failure} />
+        {!users && !failure && <Loading label="Loading users" />}
+        <ul className="user-list">
+          {users?.map((user) => (
+            <li key={user.id}>
+              <button type="button" disabled={busyEmail !== ""} onClick={() => signIn(user.email)}>
                 <strong>{user.name}</strong>
-                <span className="muted">{user.email}</span>
-              </span>
-              <span className="sign-in-label">{busyEmail === user.email ? "Signing in..." : "Sign in"}</span>
-            </button>
-          </li>
-        ))}
-      </ul>
+                <span className="muted">{busyEmail === user.email ? "Signing in..." : user.email}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
     </main>
   );
 }

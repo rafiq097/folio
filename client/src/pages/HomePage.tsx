@@ -1,5 +1,5 @@
-/** Home: create or import a document, and list owned and shared documents. */
-import { FilePlus2, FileText, LogOut, Trash2, Upload } from "lucide-react";
+/** Home: create or import a document, and show owned and shared documents as small pages. */
+import { FileUp, Plus, Trash2 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type ChangeEvent } from "react";
 import { Link, useNavigate } from "react-router";
 import {
@@ -7,16 +7,15 @@ import {
   IMPORT_HINT,
   IMPORT_MAX_BYTES,
   type DocumentList,
+  type DocumentListItem,
   type DocumentSummary,
   type FolioDocument,
 } from "../../../shared/types";
 import { useSession } from "../App";
 import { api, errorMessage } from "../api";
-import { Brand } from "../components/Brand";
 import { ErrorState, InlineError, Loading } from "../components/Feedback";
 import { Modal } from "../components/Modal";
-
-const dateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" });
+import { formatSavedTime } from "../format";
 
 export function HomePage() {
   const { user, signOut } = useSession();
@@ -69,38 +68,39 @@ export function HomePage() {
     <div className="home">
       <title>Documents - Folio</title>
       <header className="home-header">
-        <Brand />
-        <span className="avatar" aria-hidden>
-          {user.name[0]}
-        </span>
-        <span className="user-name">{user.name}</span>
+        <span className="wordmark">Folio</span>
+        <span>{user.name}</span>
         <button
           type="button"
-          className="button quiet"
+          className="text-button"
           onClick={() => signOut().catch((error) => setActionFailure(errorMessage(error)))}
         >
-          <LogOut aria-hidden /> Sign out
+          Sign out
         </button>
       </header>
 
       <main>
-        <h1>Documents</h1>
-        <div className="home-actions">
+        <h1 className="visually-hidden">Documents</h1>
+        <div className="start-row">
           <button
             type="button"
-            className="button primary"
+            className="start-sheet"
             disabled={busyAction !== null}
             onClick={() => openNew("create", api.createDocument)}
           >
-            <FilePlus2 aria-hidden /> {busyAction === "create" ? "Creating..." : "New document"}
+            <Plus aria-hidden />
+            <strong>{busyAction === "create" ? "Creating..." : "New document"}</strong>
+            <span>Start with a blank page</span>
           </button>
           <button
             type="button"
-            className="button"
+            className="start-sheet"
             disabled={busyAction !== null}
             onClick={() => fileInputRef.current?.click()}
           >
-            <Upload aria-hidden /> {busyAction === "import" ? "Importing..." : "Import file"}
+            <FileUp aria-hidden />
+            <strong>{busyAction === "import" ? "Importing..." : "Import file"}</strong>
+            <span>{IMPORT_HINT}</span>
           </button>
           <input
             ref={fileInputRef}
@@ -110,7 +110,6 @@ export function HomePage() {
             aria-label="File to import"
             onChange={importChosenFile}
           />
-          <span className="muted">{IMPORT_HINT}</span>
         </div>
         <InlineError message={actionFailure} />
 
@@ -118,13 +117,13 @@ export function HomePage() {
           <>
             <DocumentSection
               title="Owned by you"
-              emptyText="Nothing here yet. Create a document or import a file to start."
+              emptyText="You have no documents yet. Create one, or import a file."
               documents={documents.owned}
               onDelete={setDocumentToDelete}
             />
             <DocumentSection
               title="Shared with you"
-              emptyText="When someone shares a document with you, it shows up here."
+              emptyText="Nothing has been shared with you."
               documents={documents.shared}
             />
           </>
@@ -150,31 +149,36 @@ export function HomePage() {
 interface DocumentSectionProps {
   title: string;
   emptyText: string;
-  documents: DocumentSummary[];
+  documents: DocumentListItem[];
   /** Passed only for owned documents, because only owners can delete. */
   onDelete?: (document: DocumentSummary) => void;
 }
 
-/** One titled list of documents, or a hint when it is empty. */
+/** One titled shelf of documents, or a sentence when it is empty. */
 function DocumentSection({ title, emptyText, documents, onDelete }: DocumentSectionProps) {
   return (
     <section>
       <h2>{title}</h2>
       {documents.length === 0 ? (
-        <p className="empty">{emptyText}</p>
+        <p className="muted">{emptyText}</p>
       ) : (
-        <ul className="document-list">
+        <ul className="shelf">
           {documents.map((document) => (
             <li key={document.id}>
-              <FileText aria-hidden />
-              <div>
-                <Link to={`/documents/${document.id}`}>{document.title}</Link>
-                <span className="muted">
-                  {!onDelete && `From ${document.ownerName}. `}
-                  Saved {dateFormat.format(new Date(document.updatedAt))} by {document.updatedByName}
-                </span>
-              </div>
-              {onDelete ? (
+              {/* The server sanitizes this HTML on every write and again when it cuts the preview. */}
+              <div
+                className="sheet rich-text"
+                aria-hidden
+                dangerouslySetInnerHTML={{ __html: document.previewHtml }}
+              />
+              <Link to={`/documents/${document.id}`}>{document.title}</Link>
+              {!onDelete && (
+                <p>
+                  {document.ownerName}, {document.role === "editor" ? "can edit" : "view only"}
+                </p>
+              )}
+              <p>{formatSavedTime(document.updatedAt)}</p>
+              {onDelete && (
                 <button
                   type="button"
                   className="icon-button"
@@ -184,8 +188,6 @@ function DocumentSection({ title, emptyText, documents, onDelete }: DocumentSect
                 >
                   <Trash2 aria-hidden />
                 </button>
-              ) : (
-                <span className="badge">{document.role === "editor" ? "Can edit" : "View only"}</span>
               )}
             </li>
           ))}

@@ -1,5 +1,5 @@
 /** Front end entry point: loads fonts and styles, then renders the app. */
-import "@fontsource-variable/figtree/index.css";
+import "@fontsource-variable/source-sans-3/index.css";
 import "@fontsource-variable/source-serif-4/index.css";
 import "@fontsource-variable/source-serif-4/wght-italic.css";
 import { StrictMode } from "react";

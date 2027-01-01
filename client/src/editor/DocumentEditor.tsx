@@ -1,13 +1,13 @@
 /** The open document: title, toolbar, text, autosave, sharing and conflict handling. */
 import { EditorContent, useEditor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
-import { ArrowLeft, Users } from "lucide-react";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { Link, useBlocker } from "react-router";
 import { TITLE_MAX_LENGTH, type FolioDocument } from "../../../shared/types";
 import { api } from "../api";
 import { InlineError } from "../components/Feedback";
 import { Modal } from "../components/Modal";
+import { formatSavedTime } from "../format";
 import { AutosaveQueue } from "./autosave";
 import { SaveStatus } from "./SaveStatus";
 import { ShareDialog } from "./ShareDialog";
@@ -68,7 +68,8 @@ export function DocumentEditor({ document, onReplace }: DocumentEditorProps) {
     extensions: EXTENSIONS,
     content: document.contentHtml,
     editable: canEdit,
-    editorProps: { attributes: { "aria-label": "Document text", class: "document-text" } },
+    autofocus: canEdit && document.contentHtml === "",
+    editorProps: { attributes: { "aria-label": "Document text", class: "document-text rich-text" } },
     onUpdate: ({ editor: current }) => queue.queue({ contentHtml: current.getHTML() }),
   });
 
@@ -83,35 +84,38 @@ export function DocumentEditor({ document, onReplace }: DocumentEditorProps) {
   return (
     <div className="editor-page">
       <title>{`${savedTitle} - Folio`}</title>
-      <header className="editor-header">
-        <Link to="/" className="icon-button" title="All documents" aria-label="All documents">
-          <ArrowLeft aria-hidden />
-        </Link>
-        <input
-          className="title-input"
-          aria-label="Document title"
-          value={title}
-          maxLength={TITLE_MAX_LENGTH}
-          readOnly={!canEdit}
-          onChange={(event) => changeTitle(event.target.value)}
-          onBlur={() => setTitle(savedTitle)}
-          onKeyDown={(event) => event.key === "Enter" && editor.commands.focus()}
-        />
-        {canEdit ? (
-          <SaveStatus state={state} onRetry={() => queue.flush()} />
-        ) : (
-          <span className="badge">View only</span>
-        )}
-        {document.role === "owner" ? (
-          <button type="button" className="button primary" onClick={() => setIsSharing(true)}>
-            <Users aria-hidden /> Share
-          </button>
-        ) : (
-          <span className="muted owner-name">Owned by {document.ownerName}</span>
-        )}
-      </header>
-      {canEdit && <Toolbar editor={editor} />}
-      {state.status === "error" && <InlineError message={state.message} />}
+      {/* Stays on screen while scrolling, so a failed save is never out of sight. */}
+      <div className="editor-bar">
+        <header className="editor-header">
+          <Link to="/" className="back-link">
+            Documents
+          </Link>
+          <input
+            className="title-input"
+            aria-label="Document title"
+            value={title}
+            maxLength={TITLE_MAX_LENGTH}
+            readOnly={!canEdit}
+            onChange={(event) => changeTitle(event.target.value)}
+            onBlur={() => setTitle(savedTitle)}
+            onKeyDown={(event) => event.key === "Enter" && editor.commands.focus()}
+          />
+          {canEdit ? (
+            <SaveStatus state={state} onRetry={() => queue.flush()} />
+          ) : (
+            <span className="save-status">View only</span>
+          )}
+          {document.role === "owner" ? (
+            <button type="button" className="button primary" onClick={() => setIsSharing(true)}>
+              Share
+            </button>
+          ) : (
+            <span className="owner-name">Owned by {document.ownerName}</span>
+          )}
+        </header>
+        {canEdit && <Toolbar editor={editor} />}
+        {state.status === "error" && <InlineError message={state.message} />}
+      </div>
 
       <main className="paper">
         <EditorContent editor={editor} />
@@ -142,21 +146,18 @@ interface ConflictDialogProps {
 function ConflictDialog({ latest, onLoadLatest, onKeepMine }: ConflictDialogProps) {
   return (
     <Modal title="This document has a newer version">
-      <p>{latest.updatedByName} saved changes while you were editing. Your last changes are not saved yet.</p>
-      <ul className="choices">
-        <li>
-          <strong>Load latest</strong> opens the newer version and drops your unsaved changes.
-        </li>
-        <li>
-          <strong>Keep mine</strong> replaces the newer version with what is on your screen.
-        </li>
-      </ul>
-      <div className="button-row">
-        <button type="button" className="button" onClick={onKeepMine}>
-          Keep mine
+      <p>{latest.updatedByName} saved changes while you were editing. Choose which version to continue with.</p>
+      <div className="choices">
+        <button type="button" onClick={onLoadLatest}>
+          <strong>Load latest</strong>
+          <span>
+            Open the version {latest.updatedByName} saved ({formatSavedTime(latest.updatedAt)}). Your unsaved
+            changes are dropped.
+          </span>
         </button>
-        <button type="button" className="button primary" onClick={onLoadLatest}>
-          Load latest
+        <button type="button" onClick={onKeepMine}>
+          <strong>Keep mine</strong>
+          <span>Save what is on your screen. It replaces the version {latest.updatedByName} saved.</span>
         </button>
       </div>
     </Modal>
