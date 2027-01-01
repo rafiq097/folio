@@ -26,7 +26,10 @@ const ACCESSIBLE_DOCUMENTS = `
 const SUMMARY_COLUMNS = `documents.id, documents.title, documents.version, documents.updated_at,
   owner.name AS owner_name, updater.name AS updated_by_name, COALESCE(shares.role, 'owner') AS role`;
 
-/** Turns a database row into the shape the front end lists. */
+/** How much stored HTML the home page preview uses. Enough to fill a small page. */
+const PREVIEW_HTML_LENGTH = 1500;
+
+/** Turns a database row into a document without its text. */
 function toSummary(row: Row): DocumentSummary {
   return {
     id: String(row.id),
@@ -66,13 +69,18 @@ export class DocumentStore {
   /** Lists documents the user owns and documents shared with them, newest first. */
   async list(userId: string): Promise<DocumentList> {
     const result = await this.database.execute({
-      sql: `SELECT ${SUMMARY_COLUMNS} ${ACCESSIBLE_DOCUMENTS} ORDER BY documents.updated_at DESC`,
+      sql: `SELECT ${SUMMARY_COLUMNS}, substr(documents.content_html, 1, ${PREVIEW_HTML_LENGTH}) AS preview_html
+            ${ACCESSIBLE_DOCUMENTS} ORDER BY documents.updated_at DESC`,
       args: [userId, userId],
     });
-    const summaries = result.rows.map(toSummary);
+    // The cut can land inside a tag, so cleaning again closes open tags and drops broken ones.
+    const items = result.rows.map((row) => ({
+      ...toSummary(row),
+      previewHtml: cleanHtml(String(row.preview_html)),
+    }));
     return {
-      owned: summaries.filter((summary) => summary.role === "owner"),
-      shared: summaries.filter((summary) => summary.role !== "owner"),
+      owned: items.filter((item) => item.role === "owner"),
+      shared: items.filter((item) => item.role !== "owner"),
     };
   }
 

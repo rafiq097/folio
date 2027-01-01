@@ -94,3 +94,14 @@ test("a deleted sample document does not come back on restart", async () => {
   await prepareDatabase(database);
   expect((await listDocuments(alice)).owned).toEqual([]);
 });
+
+test("the home page preview is short, valid HTML even when the cut lands inside a tag", async () => {
+  const { signIn } = await createTestApp();
+  const alice = await signIn("alice");
+  const { id } = await createDocument(alice);
+  // The preview is cut at 1500 characters, which is in the middle of this <strong> tag.
+  const contentHtml = `<p>${"a".repeat(1493)}<strong>bold</strong></p><p>later</p>`;
+  await alice.patch(`/api/documents/${id}`).send({ contentHtml, baseVersion: 1 }).expect(200);
+  const listed = (await listDocuments(alice)).owned.find((document) => document.id === id);
+  expect(listed?.previewHtml).toBe(`<p>${"a".repeat(1493)}</p>`);
+});

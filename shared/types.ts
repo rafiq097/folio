@@ -3,7 +3,7 @@
 export const IMPORT_EXTENSIONS = [".txt", ".md", ".docx"] as const;
 export type ImportExtension = (typeof IMPORT_EXTENSIONS)[number];
 export const IMPORT_MAX_BYTES = 2 * 1024 * 1024;
-export const IMPORT_HINT = "Supports .txt, .md and .docx, up to 2 MB";
+export const IMPORT_HINT = ".txt, .md or .docx, up to 2 MB";
 export const TITLE_MAX_LENGTH = 200;
 export const DEFAULT_TITLE = "Untitled document";
 
@@ -18,7 +18,7 @@ export interface User {
   email: string;
 }
 
-/** One row on the home page. */
+/** What a document is, without its text. */
 export interface DocumentSummary {
   id: string;
   title: string;
@@ -34,9 +34,14 @@ export interface FolioDocument extends DocumentSummary {
   contentHtml: string;
 }
 
+/** A home page entry, with the start of the text for its page preview. */
+export interface DocumentListItem extends DocumentSummary {
+  previewHtml: string;
+}
+
 export interface DocumentList {
-  owned: DocumentSummary[];
-  shared: DocumentSummary[];
+  owned: DocumentListItem[];
+  shared: DocumentListItem[];
 }
 
 /** One person a document is shared with. */
