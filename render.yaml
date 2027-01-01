@@ -5,6 +5,8 @@ services:
     name: folio
     runtime: node
     plan: free
+    # The closest Render region to the Turso database in Mumbai, so saves stay quick.
+    region: singapore
     # NODE_ENV=production makes npm skip build tools, so they are included on purpose.
     buildCommand: npm ci --include=dev && npm run build
     startCommand: npm start
