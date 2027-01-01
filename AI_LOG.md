@@ -7,6 +7,14 @@ Real bugs, fixes and rejected approaches, written while building with Claude Cod
 1. **Typing could overwrite someone's work.** The conflict dialog opened with focus on "Keep mine". If it appeared while the user was typing, the next Space or Enter pressed that button and replaced the other person's version. All API and autosave tests passed. It was noticed in a browser screenshot, then reproduced: Bob's text was really overwritten. Fix: focus goes to the dialog title, so a button must be chosen on purpose. Re-run in Chrome: nothing is chosen by typing, and Bob's text stays.
 2. **Mobile toolbar hid the list buttons.** At 375px wide they were off screen with no hint to scroll. The Share button in the dialog also wrapped badly. Fix: smaller button widths and a full-width Share button.
 3. **Clumsy file check order.** The first import code had a special case for empty Word files. It was replaced: check the type, then emptiness, then convert.
+4. **"Couldn't save" could scroll out of sight.** After the page became full height, the editor header scrolled away and took the save status with it. Found in a screenshot. Fix: the whole top bar stays on screen, with a browser check that scrolls and looks for the message.
+5. **Screen readers would read "Documents slash".** The "/" after the back link was part of the link's name. A browser test failed to find the link, which exposed it. Fixed in the app, not in the test.
+
+## Design: two versions rejected by the project owner
+
+1. Mint and dark green, pill badges, round initials, a marketing tagline and spinners. Rejected for looking generic and AI-made.
+2. White pages with hairline tables. Better, but rejected as too plain.
+3. Kept: documents shown as real sheets of paper with their own text on them, on a blue desk. This added one small API field, a short preview that is cut and then sanitized again so it is always valid HTML.
 
 ## Wrong turns in the test scripts, not the app
 

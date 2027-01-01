@@ -21,6 +21,8 @@ Browser (React, TipTap)  ->  Express API  ->  access check  ->  sanitize  ->  SQ
 
 **Honest imports.** Files are checked for type, size, readable text and damage, each with its own message. Word files that would unpack to more than 30 MB are refused.
 
+**A home page you can scan.** Documents appear as small pages with their own text. The server sends only the first 1500 characters of each, cleaned again after the cut.
+
 ## Data
 
 | Table | Columns |
