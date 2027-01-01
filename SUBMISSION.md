@@ -4,7 +4,7 @@ Folio is a small document editor with sharing. Write with basic formatting, impo
 
 ## Links
 
-- Google Drive folder: the link is in the submission form
+- Google Drive folder: <https://drive.google.com/drive/folders/1sGMxyw_XztKk1XxovXVeSaTfA4g5IUug>
 - Live app: <https://folio-uweg.onrender.com>
 - Code on GitHub: <https://github.com/rafiq097/folio>
 - Video: <https://drive.google.com/file/d/1EeH-SpineHtHtF5XxpE7VpWenazvC3G0/view?usp=sharing>
