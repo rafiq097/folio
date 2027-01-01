@@ -1,0 +1,6 @@
+Plain text import keeps paragraphs.
+
+This paragraph has a line break
+right in the middle of it.
+
+Symbols such as <b> and & stay as typed.
