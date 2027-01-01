@@ -4,10 +4,10 @@ Folio is a small document editor with sharing. Write with basic formatting, impo
 
 ## Links
 
-- Google Drive folder: [FILL IN: Drive link]
+- Google Drive folder: the link is in the submission form
 - Live app: <https://folio-uweg.onrender.com>
 - Code on GitHub: <https://github.com/rafiq097/folio>
-- Video: [FILL IN: video link]
+- Video: <https://drive.google.com/file/d/1EeH-SpineHtHtF5XxpE7VpWenazvC3G0/view?usp=sharing>
 
 The live app is on a free plan that sleeps when idle. The first visit can take about a minute.
 
@@ -39,7 +39,7 @@ Use a normal window for Alice and a private window for Bob.
 - Autosave with Saving, Saved and Couldn't save, plus retry and a warning before leaving with unsaved text
 - Version conflicts: a stale save gets a 409 and the user chooses a version
 - Import of .txt, .md and .docx up to 2 MB, with a clear message for wrong, empty, damaged and oversized files
-- Sharing as viewer or editor, changing the role and removing access, all enforced on the server
+- Sharing as viewer or editor, changing the role and removing access, all enforced on the server. Roles are the optional stretch I chose.
 - HTML sanitized on every write
 - Phone-size layout, with empty, loading and error states
 
@@ -82,9 +82,9 @@ Open <http://localhost:3000>. Run the tests with `npm test`.
 | `tests/` | Automated tests |
 | `samples/` | Files to try the import with |
 | `docs/screenshots/` | Screenshots from the browser run |
-| `README.md` | Setup, run, test, deploy, file types and test users |
-| `ARCHITECTURE.md` | What was prioritized, what was cut, and why |
-| `AI_WORKFLOW.md` | How AI was used and checked |
+| [README.md](https://github.com/rafiq097/folio/blob/main/README.md) | Setup, run, test, deploy, file types and test users |
+| [ARCHITECTURE.md](https://github.com/rafiq097/folio/blob/main/ARCHITECTURE.md) | What was prioritized, what was cut, and why |
+| [AI_WORKFLOW.md](https://github.com/rafiq097/folio/blob/main/AI_WORKFLOW.md) | How AI was used and checked |
 | `AI_LOG.md` | Bugs, fixes and rejected approaches, logged during the work |
 | `video-url.txt` | Link to the walkthrough video |
 | `render.yaml` | Deployment setup |
