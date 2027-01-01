@@ -494,6 +494,10 @@ button:disabled {
   gap: 16px;
 }
 
+.modal h2:focus {
+  outline: none;
+}
+
 .modal h2 {
   font-size: 1.25rem;
   line-height: 1.3;
@@ -572,8 +576,19 @@ button:disabled {
     overflow-x: auto;
   }
 
+  /* Small enough for all ten buttons to fit on a 360px wide phone. */
+  .toolbar,
   .toolbar-group {
-    padding: 0 4px;
+    gap: 0;
+    padding-inline: 2px;
+  }
+
+  .toolbar .icon-button {
+    width: 34px;
+  }
+
+  .share-form button {
+    flex: 1 0 100%;
   }
 
   .paper {
