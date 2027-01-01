@@ -1,4 +1,39 @@
 # AI work log
 
-Real bugs, fixes and rejected approaches, written while building.
+Real bugs, fixes and rejected approaches, written while building with Claude Code.
 
+## Bugs found and fixed
+
+1. **Typing could overwrite someone's work.** The conflict dialog opened with focus on "Keep mine". If it appeared while the user was typing, the next Space or Enter pressed that button and replaced the other person's version. All API and autosave tests passed. It was noticed in a browser screenshot, then reproduced: Bob's text was really overwritten. Fix: focus goes to the dialog title, so a button must be chosen on purpose. Re-run in Chrome: nothing is chosen by typing, and Bob's text stays.
+2. **Mobile toolbar hid the list buttons.** At 375px wide they were off screen with no hint to scroll. The Share button in the dialog also wrapped badly. Fix: smaller button widths and a full-width Share button.
+3. **Clumsy file check order.** The first import code had a special case for empty Word files. It was replaced: check the type, then emptiness, then convert.
+
+## Wrong turns in the test scripts, not the app
+
+- "Bob has no delete button" failed. The mobile flow ran at the same time as Bob on the same database and had made a document that Bob owns. Each flow now gets its own server and database.
+- A Node 22 run picked a placeholder file instead of `node.exe`, so no server started. It was stopped and run again.
+
+## Checks that the tests can fail
+
+Three rules were broken on purpose in separate copies of the code:
+
+| Broken rule | Result |
+| --- | --- |
+| Save ignores the version | 2 tests failed |
+| Viewer check removed | 1 test failed |
+| Word underline mapping removed | 1 test failed |
+
+## Approaches rejected
+
+- **Checking the version in code before saving.** Two saves at once could both pass. The check is inside the SQL update instead.
+- **Saving on every keystroke, or letting saves overlap.** Autosave would conflict with itself. One save runs at a time.
+- **TipTap's full starter kit.** It offers links, quotes and code that the server removes, so they would vanish on reopen. They are turned off.
+- **TipTap's trailing empty line.** It counts as an edit, so opening a document could trigger a save. It is turned off, and a browser check confirms that opening does not save.
+- **A default session secret in the code.** A random one is created on first local run, and production refuses to start without its own.
+- **Falling back to a local database in production.** It would look fine and then lose documents on restart. The server stops with a clear message instead.
+- **Renaming from the home page.** The title in the editor already does this, so it would be a second way to do the same thing.
+
+## Not tested
+
+- A live Turso database and a live Render deploy. Both need the owner's accounts.
+- Browsers other than Chrome.
