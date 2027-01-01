@@ -2,6 +2,8 @@
 
 A small document editor with sharing, inspired by Google Docs. You can write with basic formatting, import files, share with other people as viewer or editor, and never lose work to a silent overwrite.
 
+Live app: <https://folio-uweg.onrender.com> (the first visit after a break can take about a minute)
+
 Built with TypeScript, Node 22, Express, React, Vite, TipTap and SQLite (Turso in production).
 
 ## Run it
@@ -14,9 +16,9 @@ npm run build
 npm start
 ```
 
-Open http://localhost:3000. The database is created in `data/` on first start, with the demo users and one sample document.
+Open <http://localhost:3000>. The database is created in `data/` on first start, with the demo users and one sample document.
 
-For development with live reload, run `npm run dev` and open http://localhost:5173.
+For development with live reload, run `npm run dev` and open <http://localhost:5173>.
 
 To start again with fresh data, stop the server and delete the `data/` folder.
 
@@ -26,9 +28,9 @@ Sign-in is a mock. Pick a user on the first page. There are no passwords.
 
 | User | Email | Sample document |
 | --- | --- | --- |
-| Alice | alice@folio.test | Owner |
-| Bob | bob@folio.test | Editor |
-| Carol | carol@folio.test | No access |
+| Alice | <alice@folio.test> | Owner |
+| Bob | <bob@folio.test> | Editor |
+| Carol | <carol@folio.test> | No access |
 
 To be two people at once, use a normal window and a private window.
 
@@ -56,9 +58,9 @@ The tests cover access rules, version conflicts, sanitizing, formatting, file im
 
 Render's free disk is not permanent, so documents are stored in Turso. `render.yaml` holds the setup.
 
-1. **Turso:** sign in at https://app.turso.com and create a database named `folio`. Copy its URL, which starts with `libsql://`. Create a database token with read and write access and copy it.
+1. **Turso:** sign in at <https://app.turso.com> and create a database named `folio`. Copy its URL, which starts with `libsql://`. Create a database token with read and write access and copy it.
 2. **GitHub:** push this project to a GitHub repository.
-3. **Render:** sign in at https://dashboard.render.com, choose **New**, then **Blueprint**, and connect the repository. Render finds `render.yaml`.
+3. **Render:** sign in at <https://dashboard.render.com>, choose **New**, then **Blueprint**, and connect the repository. Render finds `render.yaml`.
 4. Paste the Turso URL into `TURSO_DATABASE_URL` and the token into `TURSO_AUTH_TOKEN`. `SESSION_SECRET` is generated for you.
 5. Choose **Apply** and wait for the first deploy. Open the service URL.
 

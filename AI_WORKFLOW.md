@@ -34,9 +34,9 @@ Approaches that were rejected while building, such as checking the version outsi
 - **35 automated tests** for access rules, conflicts, sanitizing, formatting, import, previews and autosave.
 - **Broken on purpose:** the version check, the viewer check and the Word underline mapping were each removed in a copy. The matching tests failed each time.
 - **Four browser flows in Chrome,** against the production build on Node 22: editing and import, sharing and conflicts, typing during a conflict, and a phone-size screen.
+- **Live site:** the editing, sharing and phone-size flows were run again on the deployed app with its Turso database. The test documents were then removed.
 - **Clean clone:** install, type check, tests, build and start worked from a fresh copy of the repository.
 
 ## Not verified
 
-- A live Render and Turso deployment, until the live URL is added to SUBMISSION.md
 - Browsers other than Chrome

@@ -43,5 +43,5 @@ Three rules were broken on purpose in separate copies of the code:
 
 ## Not tested
 
-- A live Turso database and a live Render deploy. Both need the owner's accounts.
+- The typing-during-a-conflict flow on the live site, because it edits the sample document. It passed on the local production build.
 - Browsers other than Chrome.

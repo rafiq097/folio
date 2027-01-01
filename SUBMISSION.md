@@ -5,7 +5,8 @@ Folio is a small document editor with sharing. Write with basic formatting, impo
 ## Links
 
 - Google Drive folder: [FILL IN: Drive link]
-- Live app: [FILL IN: live URL]
+- Live app: <https://folio-uweg.onrender.com>
+- Code on GitHub: <https://github.com/rafiq097/folio>
 - Video: [FILL IN: video link]
 
 The live app is on a free plan that sleeps when idle. The first visit can take about a minute.
@@ -16,9 +17,9 @@ Pick a user on the first page. There are no passwords.
 
 | User | Email | Sample document |
 | --- | --- | --- |
-| Alice | alice@folio.test | Owner |
-| Bob | bob@folio.test | Editor |
-| Carol | carol@folio.test | No access |
+| Alice | <alice@folio.test> | Owner |
+| Bob | <bob@folio.test> | Editor |
+| Carol | <carol@folio.test> | No access |
 
 ## Two-minute walkthrough
 
@@ -42,7 +43,7 @@ Use a normal window for Alice and a private window for Bob.
 - HTML sanitized on every write
 - Phone-size layout, with empty, loading and error states
 
-Checked with 35 automated tests and four browser flows in Chrome against the production build.
+Checked with 35 automated tests and four browser flows in Chrome against the production build. Three of those flows also passed on the live site.
 
 ## What is incomplete
 
@@ -71,7 +72,7 @@ npm run build
 npm start
 ```
 
-Open http://localhost:3000. Run the tests with `npm test`.
+Open <http://localhost:3000>. Run the tests with `npm test`.
 
 ## What is included
 
